@@ -16,7 +16,7 @@ def compare_circuits(angles):
     """
 
     # QHACK #
-
+    
     # define a device and quantum functions/circuits here
 
     # QHACK #

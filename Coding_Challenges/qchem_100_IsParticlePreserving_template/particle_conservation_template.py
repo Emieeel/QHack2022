@@ -18,8 +18,10 @@ def binary_list(m, n):
 
     arr = []
     # QHACK #
-
+    for q in reversed(range(n)):
+        arr.append((m // 2**(q)) % 2 )
     # QHACK #
+
     return arr
 
 
@@ -37,7 +39,8 @@ def basis_states(n):
     arr = []
 
     # QHACK #
-
+    for q in range(2**n):
+        arr.append(binary_list(q,n))
     # QHACK #
 
     return arr
@@ -56,7 +59,19 @@ def is_particle_preserving(circuit, n):
     """
 
     # QHACK #
-
+    is_preserving = True
+    for basis_state in basis_states(n):
+        ham_weight = sum(x != 0 for x in basis_state)
+        final_state = circuit(basis_state)
+        # print("ham_weight is:", ham_weight)
+        # print("final_state is:", final_state)
+        for i in range(len(final_state)):
+            if not np.allclose(final_state[i],0.0):
+                if sum(y != 0 for y in binary_list(i,n)) != ham_weight:
+                    is_preserving = False
+        # if is_preserving:
+            # print("this final state preserves particle number! :)")
+    return is_preserving
     # QHACK #
 
 

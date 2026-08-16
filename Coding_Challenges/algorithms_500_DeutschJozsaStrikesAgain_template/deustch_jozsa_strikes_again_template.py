@@ -17,7 +17,42 @@ def deutsch_jozsa(fs):
     """
 
     # QHACK #
-
+    dev = qml.device("default.qubit", wires=3, shots=1)
+    
+    measurements = []
+    
+    for i in range(len(fs)):
+        
+        @qml.qnode(dev)
+        def circuit():
+            # if i == 1:
+            #     qml.PauliX(wires=0)
+            # elif i == 2:
+            #     qml.PauliX(wires=1)
+            # elif i == 3:
+            #     qml.PauliX(wires=0)
+            #     qml.PauliX(wires=1)
+            qml.Hadamard(wires=0)
+            qml.Hadamard(wires=1)
+            qml.PauliX(wires=2)
+            qml.Hadamard(wires=2)
+            fs[i](wires=[0,1,2])
+            qml.Hadamard(wires=0)
+            qml.Hadamard(wires=1)
+            return qml.sample(qml.PauliZ(0)), qml.sample(qml.PauliZ(1))
+        # print(qml.draw(circuit)())
+        result = circuit()
+        # print(result)
+        if result[0] == 1 and result[1] == 1:
+            measurements.append(0)
+        else:
+            measurements.append(1)
+    # print("measurements:", measurements)
+    if sum(measurements) == 0 or sum(measurements) == 4:
+        answer = "4 same"
+    else:
+        answer = "2 and 2"
+    return answer    
     # QHACK #
 
 
